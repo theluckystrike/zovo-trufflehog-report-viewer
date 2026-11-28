@@ -1,0 +1,329 @@
+{
+  "name": "zovo-trufflehog-report-viewer",
+  "displayName": "TruffleHog Report Viewer",
+  "description": "Inspect TruffleHog JSON and NDJSON secret scan reports offline. Triage verified live credentials, detector hotspots, git commit leaks, and redacted tokens locally.",
+  "version": "0.1.0",
+  "publisher": "zovo",
+  "license": "MIT",
+  "icon": "icon.png",
+  "galleryBanner": {
+    "color": "#0F172A",
+    "theme": "dark"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/theluckystrike/zovo-trufflehog-report-viewer"
+  },
+  "bugs": {
+    "url": "https://github.com/theluckystrike/zovo-trufflehog-report-viewer/issues"
+  },
+  "homepage": "https://github.com/theluckystrike/zovo-trufflehog-report-viewer#readme",
+  "engines": {
+    "vscode": "^1.75.0"
+  },
+  "categories": [
+    "Other",
+    "Visualization"
+  ],
+  "keywords": [
+    "trufflehog",
+    "secrets",
+    "secret-scanning",
+    "credentials",
+    "devsecops",
+    "security",
+    "git",
+    "ndjson",
+    "json",
+    "report",
+    "offline",
+    "viewer"
+  ],
+  "main": "./src/extension.js",
+  "activationEvents": [
+    "onCustomEditor:zovo-trufflehog.viewer",
+    "onCommand:zovoTrufflehog.openWith",
+    "onCommand:zovoTrufflehog.openSample",
+    "onCommand:zovoTrufflehog.openWalkthrough",
+    "onCommand:zovoTrufflehog.auditTrufflehog",
+    "onCommand:zovoTrufflehog.diffTrufflehog",
+    "onCommand:zovoTrufflehog.exportTrufflehogInventory",
+    "onCommand:zovoTrufflehog.zovoPro.auditTrufflehog",
+    "onCommand:zovoTrufflehog.zovoPro.diffTrufflehog",
+    "onCommand:zovoTrufflehog.zovoPro.exportTrufflehogInventory",
+    "onCommand:zovoTrufflehog.zovoTitle.auditTrufflehog",
+    "onCommand:zovoTrufflehog.zovoTitle.diffTrufflehog",
+    "onCommand:zovoTrufflehog.zovoTitle.exportTrufflehogInventory",
+    "onCommand:zovoTrufflehog.enterLicense",
+    "onCommand:zovoTrufflehog.licenseStatus",
+    "onCommand:zovoTrufflehog.removeLicense",
+    "onCommand:zovoTrufflehog.openRate",
+    "onCommand:zovoTrufflehog.openTools",
+    "onCommand:zovoTrufflehog.openPro",
+    "onUri"
+  ],
+  "contributes": {
+    "customEditors": [
+      {
+        "viewType": "zovo-trufflehog.viewer",
+        "displayName": "TruffleHog Report Viewer",
+        "priority": "default",
+        "selector": [
+          {
+            "filenamePattern": "*.trufflehog.json"
+          },
+          {
+            "filenamePattern": "*.trufflehog.ndjson"
+          },
+          {
+            "filenamePattern": "trufflehog.json"
+          },
+          {
+            "filenamePattern": "trufflehog-report.json"
+          }
+        ]
+      }
+    ],
+    "commands": [
+      {
+        "command": "zovoTrufflehog.openWith",
+        "title": "Open in TruffleHog Report Viewer",
+        "category": "TruffleHog Report Viewer"
+      },
+      {
+        "command": "zovoTrufflehog.openSample",
+        "title": "Open Sample TruffleHog Report",
+        "category": "TruffleHog Report Viewer"
+      },
+      {
+        "command": "zovoTrufflehog.openWalkthrough",
+        "title": "Open Getting Started",
+        "category": "TruffleHog Report Viewer"
+      },
+      {
+        "command": "zovoTrufflehog.auditTrufflehog",
+        "title": "Audit TruffleHog secret report (Pro, 1 free try)",
+        "category": "TruffleHog Report Viewer"
+      },
+      {
+        "command": "zovoTrufflehog.diffTrufflehog",
+        "title": "Compare two TruffleHog reports (Pro, 1 free try)",
+        "category": "TruffleHog Report Viewer"
+      },
+      {
+        "command": "zovoTrufflehog.exportTrufflehogInventory",
+        "title": "Export TruffleHog secret inventory (Pro, 1 free try)",
+        "category": "TruffleHog Report Viewer"
+      },
+      {
+        "command": "zovoTrufflehog.zovoPro.auditTrufflehog",
+        "title": "Audit TruffleHog secret report (Pro)",
+        "category": "TruffleHog Report Viewer"
+      },
+      {
+        "command": "zovoTrufflehog.zovoPro.diffTrufflehog",
+        "title": "Compare two TruffleHog reports (Pro)",
+        "category": "TruffleHog Report Viewer"
+      },
+      {
+        "command": "zovoTrufflehog.zovoPro.exportTrufflehogInventory",
+        "title": "Export TruffleHog secret inventory (Pro)",
+        "category": "TruffleHog Report Viewer"
+      },
+      {
+        "command": "zovoTrufflehog.zovoTitle.auditTrufflehog",
+        "title": "Audit TruffleHog secret report (Pro)",
+        "category": "TruffleHog Report Viewer",
+        "icon": "$(shield)"
+      },
+      {
+        "command": "zovoTrufflehog.zovoTitle.diffTrufflehog",
+        "title": "Compare two TruffleHog reports (Pro)",
+        "category": "TruffleHog Report Viewer",
+        "icon": "$(diff)"
+      },
+      {
+        "command": "zovoTrufflehog.zovoTitle.exportTrufflehogInventory",
+        "title": "Export TruffleHog secret inventory (Pro)",
+        "category": "TruffleHog Report Viewer",
+        "icon": "$(export)"
+      },
+      {
+        "command": "zovoTrufflehog.enterLicense",
+        "title": "Enter Zovo Pro License Key",
+        "category": "TruffleHog Report Viewer"
+      },
+      {
+        "command": "zovoTrufflehog.licenseStatus",
+        "title": "Zovo Pro License Status",
+        "category": "TruffleHog Report Viewer"
+      },
+      {
+        "command": "zovoTrufflehog.removeLicense",
+        "title": "Remove Zovo Pro License Key",
+        "category": "TruffleHog Report Viewer"
+      },
+      {
+        "command": "zovoTrufflehog.openRate",
+        "title": "Rate TruffleHog Report Viewer",
+        "category": "TruffleHog Report Viewer"
+      },
+      {
+        "command": "zovoTrufflehog.openTools",
+        "title": "More Free Zovo Tools",
+        "category": "TruffleHog Report Viewer"
+      },
+      {
+        "command": "zovoTrufflehog.openPro",
+        "title": "Zovo Pro",
+        "category": "TruffleHog Report Viewer"
+      }
+    ],
+    "menus": {
+      "explorer/context": [
+        {
+          "command": "zovoTrufflehog.openWith",
+          "when": "resourceFilename =~ /\\.(?:nd)?json$/i && !explorerResourceIsFolder",
+          "group": "navigation@1"
+        },
+        {
+          "command": "zovoTrufflehog.zovoPro.auditTrufflehog",
+          "when": "(resourceFilename =~ /\\.(?:nd)?json$/i || explorerResourceIsFolder) && config.zovoTrufflehog.showProTools",
+          "group": "zovoPro@1"
+        },
+        {
+          "command": "zovoTrufflehog.zovoPro.diffTrufflehog",
+          "when": "resourceFilename =~ /\\.(?:nd)?json$/i && !explorerResourceIsFolder && config.zovoTrufflehog.showProTools",
+          "group": "zovoPro@2"
+        },
+        {
+          "command": "zovoTrufflehog.zovoPro.exportTrufflehogInventory",
+          "when": "resourceFilename =~ /\\.(?:nd)?json$/i && !explorerResourceIsFolder && config.zovoTrufflehog.showProTools",
+          "group": "zovoPro@3"
+        }
+      ],
+      "editor/title": [
+        {
+          "command": "zovoTrufflehog.zovoTitle.auditTrufflehog",
+          "when": "activeCustomEditorId == zovo-trufflehog.viewer && config.zovoTrufflehog.showProTools",
+          "group": "navigation@1"
+        },
+        {
+          "command": "zovoTrufflehog.zovoTitle.diffTrufflehog",
+          "when": "activeCustomEditorId == zovo-trufflehog.viewer && config.zovoTrufflehog.showProTools",
+          "group": "navigation@2"
+        },
+        {
+          "command": "zovoTrufflehog.zovoTitle.exportTrufflehogInventory",
+          "when": "activeCustomEditorId == zovo-trufflehog.viewer && config.zovoTrufflehog.showProTools",
+          "group": "navigation@3"
+        }
+      ],
+      "commandPalette": [
+        {
+          "command": "zovoTrufflehog.auditTrufflehog",
+          "when": "config.zovoTrufflehog.showProTools"
+        },
+        {
+          "command": "zovoTrufflehog.diffTrufflehog",
+          "when": "config.zovoTrufflehog.showProTools"
+        },
+        {
+          "command": "zovoTrufflehog.exportTrufflehogInventory",
+          "when": "config.zovoTrufflehog.showProTools"
+        },
+        {
+          "command": "zovoTrufflehog.zovoPro.auditTrufflehog",
+          "when": "false"
+        },
+        {
+          "command": "zovoTrufflehog.zovoPro.diffTrufflehog",
+          "when": "false"
+        },
+        {
+          "command": "zovoTrufflehog.zovoPro.exportTrufflehogInventory",
+          "when": "false"
+        },
+        {
+          "command": "zovoTrufflehog.zovoTitle.auditTrufflehog",
+          "when": "false"
+        },
+        {
+          "command": "zovoTrufflehog.zovoTitle.diffTrufflehog",
+          "when": "false"
+        },
+        {
+          "command": "zovoTrufflehog.zovoTitle.exportTrufflehogInventory",
+          "when": "false"
+        }
+      ]
+    },
+    "configuration": {
+      "title": "TruffleHog Report Viewer",
+      "properties": {
+        "zovoTrufflehog.maxFileMB": {
+          "type": "number",
+          "default": 32,
+          "minimum": 1,
+          "maximum": 256,
+          "description": "TruffleHog JSON and NDJSON reports up to this size open in TruffleHog Report Viewer."
+        },
+        "zovoTrufflehog.pageSize": {
+          "type": "number",
+          "default": 100,
+          "minimum": 20,
+          "maximum": 500,
+          "description": "Secret finding rows shown on one page."
+        },
+        "zovoTrufflehog.showProTools": {
+          "type": "boolean",
+          "default": true,
+          "description": "Show the Zovo Pro tools (secret audit, report diff and inventory export) in the Command Palette, the Explorer menu, the editor title menu and the viewer toolbar. Everything free stays visible."
+        },
+        "zovoTrufflehog.askForRating": {
+          "type": "boolean",
+          "default": true,
+          "description": "Ask once for a store rating after 3 TruffleHog reports open without an error across 2 days. Choosing No thanks never asks again. Nothing is sent anywhere."
+        },
+        "zovoTrufflehog.showSupportLinks": {
+          "type": "boolean",
+          "default": true,
+          "description": "Show the small Rate, More free tools and Zovo Pro links at the bottom of the viewer. Nothing is sent anywhere."
+        },
+        "zovo.trufflehog.trial.enabled": {
+          "type": "boolean",
+          "default": true,
+          "description": "Show the 7-day Zovo Pro trial button in the Pro panel."
+        }
+      }
+    },
+    "walkthroughs": [
+      {
+        "id": "zovoTrufflehog.start",
+        "title": "Get started with TruffleHog Report Viewer",
+        "description": "Inspect TruffleHog JSON and NDJSON secret scan reports offline in VS Code.",
+        "steps": [
+          {
+            "id": "open",
+            "title": "Open a TruffleHog secret report",
+            "description": "Click any trufflehog.json, trufflehog-report.json, *.trufflehog.json, or *.trufflehog.ndjson file in the Explorer, or run Open in TruffleHog Report Viewer.\n[Open the sample TruffleHog report](command:zovoTrufflehog.openSample)",
+            "media": {
+              "image": "images/screenshot.png",
+              "altText": "A TruffleHog secret report open in the viewer showing verified credentials, detector hotspots, git commits, and findings."
+            },
+            "completionEvents": [
+              "onCommand:zovoTrufflehog.openSample"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "scripts": {
+    "test": "node scripts/test.js",
+    "package": "npx -y @vscode/vsce@3 package --no-dependencies"
+  },
+  "sponsor": {
+    "url": "https://github.com/sponsors/theluckystrike/sponsorships?tier_id=679878"
+  }
+}
